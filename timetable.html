@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Interactive Timetable with Faculty Images</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-image: url("anna.png"); /* Replace with your image path */
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    body::before {
+      content: "ANNAMACHARYA INSTITUTE OF TECHNOLOGY & SCIENCES, TIRUPATI";
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 40px;
+      color: rgba(0, 0, 0, 0.05);
+      white-space: nowrap;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h2, .info, table, h3 {
+      position: relative;
+      z-index: 1;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 30px;
+      background-color: rgba(255, 255, 255, 0.85);
+    }
+
+    th, td {
+      border: 1px solid #333;
+      padding: 10px;
+      text-align: center;
+      min-width: 100px;
+    }
+
+    th {
+      background-color: rgba(240, 240, 240, 0.85);
+    }
+
+    caption {
+      font-weight: bold;
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    td[contenteditable]:hover {
+      background-color: #e8f0fe;
+      cursor: pointer;
+    }
+
+    .info {
+      font-size: 14px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .clickable {
+      color: blue;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Popup Image */
+    #teacherPopup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 999;
+      border: 5px solid #fff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    #teacherPopup img {
+      max-width: 300px;
+      border-radius: 8px;
+    }
+
+    #overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 998;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Interactive AI & ML Class Timetable</h2>
+<p class="info">Click any subject or faculty name to edit. Click a faculty name below to see their photo.</p>
+
+<!-- 📅 Timetable Table -->
+<table>
+  <caption>Weekly Timetable</caption>
+  <thead>
+    <tr>
+      <th>Day</th>
+      <th>09:30–10:20</th>
+      <th>10:20–11:10</th>
+      <th>11:10–12:00</th>
+      <th>12:00–12:50</th>
+      <th>12:50–01:50<br>(Break)</th>
+      <th>01:50–02:40</th>
+      <th>02:40–03:30</th>
+      <th>03:30–04:20</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td contenteditable="true">Monday</td>
+      <td contenteditable="true">SPM - Prathima</td>
+      <td contenteditable="true">GAI - Teja</td>
+      <td contenteditable="true">AML - Shameen</td>
+      <td contenteditable="true">MS - Tirumalaiah</td>
+      <td rowspan="6">Break</td>
+      <td contenteditable="true">SPM - Prathima</td>
+      <td contenteditable="true">PDS - Pavan</td>
+      <td contenteditable="true">GAI - Teja</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Tuesday</td>
+      <td contenteditable="true">WC - Jhansi</td>
+      <td contenteditable="true">SPM - Prathima</td>
+      <td contenteditable="true">WC - Jhansi</td>
+      <td contenteditable="true">GAI (Lab) - Teja</td>
+      <td contenteditable="true">GAI - Teja</td>
+      <td contenteditable="true">WC (Lab) - Jhansi</td>
+      <td contenteditable="true">PDS - Pavan</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Wednesday</td>
+      <td contenteditable="true">WC - Jhansi</td>
+      <td contenteditable="true">PDS - Pavan</td>
+      <td contenteditable="true">WC - Jhansi</td>
+      <td contenteditable="true">AML - Shameen</td>
+      <td contenteditable="true">AML (Lab) - Shameen</td>
+      <td contenteditable="true">MS - Tirumalaiah</td>
+      <td contenteditable="true">GAI - Teja</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Thursday</td>
+      <td contenteditable="true">MOOC</td>
+      <td contenteditable="true">SPM - Prathima</td>
+      <td contenteditable="true">GAI - Teja</td>
+      <td contenteditable="true">MS (Lab) - Tirumalaiah</td>
+      <td contenteditable="true">MS - Tirumalaiah</td>
+      <td contenteditable="true">Counselling</td>
+      <td contenteditable="true">AML - Shameen</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Friday</td>
+      <td contenteditable="true">WC - Jhansi</td>
+      <td contenteditable="true">SPM - Prathima</td>
+      <td contenteditable="true">PDS - Pavan</td>
+      <td contenteditable="true">AML - Shameen</td>
+      <td contenteditable="true">WC - Jhansi</td>
+      <td contenteditable="true" colspan="2">Placement Training - Rohith</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">Saturday</td>
+      <td contenteditable="true">GAI - Teja</td>
+      <td contenteditable="true">AML - Shameen</td>
+      <td contenteditable="true">PDS (Lab) - Pavan</td>
+      <td contenteditable="true">MS - Tirumalaiah</td>
+      <td contenteditable="true" colspan="3">EDA with R - Chandra</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 👩‍🏫 Subject–Faculty Table -->
+<h3>Subject & Faculty Details (Click teacher name to view image)</h3>
+<table>
+  <thead>
+    <tr>
+      <th contenteditable="true">Code</th>
+      <th contenteditable="true">Subject</th>
+      <th>Faculty Name</th>
+      <th contenteditable="true">No. of Hours</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td contenteditable="true">AML</td>
+      <td contenteditable="true">Advanced Machine Learning</td>
+      <td><span class="clickable" onclick="showImage('test.jpg')">Mrs. Shaik Shameen Taz</span></td>
+      <td contenteditable="true">6</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">GAI</td>
+      <td contenteditable="true">Generative AI</td>
+      <td><span class="clickable" onclick="showImage('teja.jpg')">Mrs. H. Teja</span></td>
+      <td contenteditable="true">6</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">SPM</td>
+      <td contenteditable="true">Software Project Management</td>
+      <td><span class="clickable" onclick="showImage('prathima.jpg')">Mrs. S. Prathima</span></td>
+      <td contenteditable="true">6</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">PDS</td>
+      <td contenteditable="true">Principles of Data Science</td>
+      <td><span class="clickable" onclick="showImage('pavan.jpg')">Mr. E.D. Pavan Kumar</span></td>
+      <td contenteditable="true">6</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">WC</td>
+      <td contenteditable="true">Wireless Communications</td>
+      <td><span class="clickable" onclick="showImage('jhansi.jpg')">Dr. K. Jhansi Lakshmi</span></td>
+      <td contenteditable="true">6</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">MS</td>
+      <td contenteditable="true">Management Science</td>
+      <td><span class="clickable" onclick="showImage('tirumalaiah.jpg')">Dr. B. Tirumalaiah</span></td>
+      <td contenteditable="true">3</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">EDA</td>
+      <td contenteditable="true">EDA with R</td>
+      <td><span class="clickable" onclick="showImage('chandra.jpg')">Mr. A. Chandra</span></td>
+      <td contenteditable="true">3</td>
+    </tr>
+    <tr>
+      <td contenteditable="true">PLACEMENT</td>
+      <td contenteditable="true">Placement Training</td>
+      <td><span class="clickable" onclick="showImage('rohith.jpg')">Mr. K.R. Rohith Kumar</span></td>
+      <td contenteditable="true">2</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- 👀 Popup Image Viewer -->
+<div id="overlay" onclick="hideImage()"></div>
+<div id="teacherPopup">
+  <img id="popupImg" src="" alt="Faculty Image">
+</div>
+
+<script>
+  function showImage(imageName) {
+    document.getElementById("popupImg").src = imageName;
+    document.getElementById("overlay").style.display = "block";
+    document.getElementById("teacherPopup").style.display = "block";
+  }
+
+  function hideImage() {
+    document.getElementById("overlay").style.display = "none";
+    document.getElementById("teacherPopup").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
